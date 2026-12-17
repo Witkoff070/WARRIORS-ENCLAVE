@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b73wv0fnublo7"]
+
+[ext_resource type="Texture2D" uid="uid://dhba8w26dvqi0" path="res://ASSETS/Platformer - desert v1.0.0/Platformer - desert/showcase/plat_show5.png" id="1_xh1h4"]
+[ext_resource type="PackedScene" uid="uid://cwh4teti0mxjb" path="res://SCENES/player.tscn" id="2_ac0l5"]
+[ext_resource type="PackedScene" uid="uid://d3umq4nt8h4vq" path="res://SCENES/boss_1.tscn" id="3_i3vxn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8207"]
+size = Vector2(1133, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oah8i"]
+size = Vector2(523, 93)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fldgm"]
+a = Vector2(-273.5, 33.5)
+b = Vector2(15.5, -46.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oah8i"]
+radius = 211.00948
+
+[node name="MAIN" type="Node2D" unique_id=1489174900]
+
+[node name="PlatShow5" type="Sprite2D" parent="." unique_id=62991084]
+position = Vector2(578, 314)
+scale = Vector2(2.2460938, 1.2753906)
+texture = ExtResource("1_xh1h4")
+
+[node name="Player" parent="." unique_id=275920369 instance=ExtResource("2_ac0l5")]
+position = Vector2(-76, 130)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=842770067]
+position = Vector2(97, 782)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=319334062]
+position = Vector2(478.5, -159.5)
+shape = SubResource("RectangleShape2D_u8207")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=840952112]
+position = Vector2(-26, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1327858077]
+position = Vector2(639.5, 561.5)
+shape = SubResource("RectangleShape2D_oah8i")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=128515201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1142587617]
+position = Vector2(337.5, 565.5)
+shape = SubResource("SegmentShape2D_fldgm")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=152059872]
+position = Vector2(899, 551)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1356022600]
+position = Vector2(-56, 181)
+shape = SubResource("CircleShape2D_oah8i")
+
+[node name="Boss_1" parent="." unique_id=46100093 instance=ExtResource("3_i3vxn")]
+position = Vector2(780, 539)
