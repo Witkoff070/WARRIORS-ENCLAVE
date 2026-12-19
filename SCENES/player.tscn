@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cyt0r3lvhxgcw" path="res://SCRIPTS/player.gd" id="1_ai16o"]
 [ext_resource type="Texture2D" uid="uid://b8rfk8a2v8nx5" path="res://ASSETS/Martial Hero 2/Martial Hero 2/Sprites/Attack1.png" id="2_o7tti"]
 [ext_resource type="Texture2D" uid="uid://dgrt70i6wvij2" path="res://ASSETS/Martial Hero 2/Martial Hero 2/Sprites/Run.png" id="4_b8es0"]
+[ext_resource type="AudioStream" uid="uid://4obfdo2tflai" path="res://ASSETS/universfield-sword-blade-slicing-flesh-352708.mp3" id="5_sr02u"]
+[ext_resource type="AudioStream" uid="uid://cql338s4iyw0v" path="res://ASSETS/dragon-studio-hammer-smash-effect-382731.mp3" id="6_pod2e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pod2e"]
 atlas = ExtResource("2_o7tti")
@@ -86,7 +88,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"ATTACK",
-"speed": 8.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -102,7 +104,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_sr02u")
 }],
 "loop": 1,
-"name": &"IDLE",
+"name": &"idle",
 "speed": 8.0
 }, {
 "frames": [{
@@ -136,28 +138,34 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8207"]
-size = Vector2(133, 202)
+size = Vector2(85.5, 202)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oah8i"]
-size = Vector2(89, 111.5)
+size = Vector2(150, 129.75)
 
 [node name="Player" type="CharacterBody2D" unique_id=275920369]
 script = ExtResource("1_ai16o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1625674517]
-position = Vector2(245, 256)
 scale = Vector2(4.9149995, 3.7850003)
 sprite_frames = SubResource("SpriteFrames_fldgm")
-animation = &"walk"
-autoplay = "walk"
+animation = &"ATTACK"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1531455797]
-position = Vector2(294, 284)
 shape = SubResource("RectangleShape2D_u8207")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=2006287317]
-position = Vector2(287, 293)
+position = Vector2(287, 297)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2133335089]
-position = Vector2(131, -19)
+position = Vector2(-168, -312)
 shape = SubResource("RectangleShape2D_oah8i")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=276593337]
+stream = ExtResource("5_sr02u")
+volume_db = -1.625
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=927994028]
+stream = ExtResource("6_pod2e")
+volume_db = -2.708

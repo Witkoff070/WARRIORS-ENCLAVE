@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhba8w26dvqi0" path="res://ASSETS/Platformer - desert v1.0.0/Platformer - desert/showcase/plat_show5.png" id="1_xh1h4"]
 [ext_resource type="PackedScene" uid="uid://cwh4teti0mxjb" path="res://SCENES/player.tscn" id="2_ac0l5"]
 [ext_resource type="PackedScene" uid="uid://d3umq4nt8h4vq" path="res://SCENES/boss_1.tscn" id="3_i3vxn"]
+[ext_resource type="AudioStream" uid="uid://dlgjr7ebmyb7v" path="res://ASSETS/scottishperson-sound-effect-ww2-uk-air-raid-bomb-blasts-164347.mp3" id="4_jsldp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8207"]
 size = Vector2(1133, 25)
@@ -25,7 +26,7 @@ scale = Vector2(2.2460938, 1.2753906)
 texture = ExtResource("1_xh1h4")
 
 [node name="Player" parent="." unique_id=275920369 instance=ExtResource("2_ac0l5")]
-position = Vector2(-76, 130)
+position = Vector2(247, 423)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=842770067]
 position = Vector2(97, 782)
@@ -44,7 +45,7 @@ shape = SubResource("RectangleShape2D_oah8i")
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=128515201]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1142587617]
-position = Vector2(337.5, 565.5)
+position = Vector2(338, 566)
 shape = SubResource("SegmentShape2D_fldgm")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=152059872]
@@ -54,5 +55,24 @@ position = Vector2(899, 551)
 position = Vector2(-56, 181)
 shape = SubResource("CircleShape2D_oah8i")
 
-[node name="Boss_1" parent="." unique_id=46100093 instance=ExtResource("3_i3vxn")]
-position = Vector2(780, 539)
+[node name="Boss" parent="." unique_id=46100093 instance=ExtResource("3_i3vxn")]
+position = Vector2(840, 418)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2081968380]
+
+[node name="PlayerHP" type="ProgressBar" parent="UI" unique_id=10685143]
+offset_left = 875.0
+offset_top = 11.0
+offset_right = 1128.0
+offset_bottom = 38.0
+
+[node name="BossHP" type="ProgressBar" parent="UI" unique_id=370419159]
+offset_left = 874.0
+offset_top = 130.0
+offset_right = 1129.0
+offset_bottom = 157.0
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=269123085]
+stream = ExtResource("4_jsldp")
+volume_db = -5.959
+autoplay = true
