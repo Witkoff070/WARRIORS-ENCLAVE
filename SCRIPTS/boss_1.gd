@@ -40,5 +40,6 @@ func take_damage(amount):
 		dead = true
 		$AnimatedSprite2D.play("death")
 		await get_tree().create_timer(1.0).timeout
+		$"../UI".show_win()
 		queue_free()
 		

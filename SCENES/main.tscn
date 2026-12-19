@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhba8w26dvqi0" path="res://ASSETS/Platformer - desert v1.0.0/Platformer - desert/showcase/plat_show5.png" id="1_xh1h4"]
 [ext_resource type="PackedScene" uid="uid://cwh4teti0mxjb" path="res://SCENES/player.tscn" id="2_ac0l5"]
 [ext_resource type="PackedScene" uid="uid://d3umq4nt8h4vq" path="res://SCENES/boss_1.tscn" id="3_i3vxn"]
+[ext_resource type="Script" uid="uid://d1ylajmyr23mx" path="res://SCRIPTS/ui.gd" id="4_0u8pi"]
 [ext_resource type="AudioStream" uid="uid://dlgjr7ebmyb7v" path="res://ASSETS/scottishperson-sound-effect-ww2-uk-air-raid-bomb-blasts-164347.mp3" id="4_jsldp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8207"]
@@ -59,18 +60,69 @@ shape = SubResource("CircleShape2D_oah8i")
 position = Vector2(840, 418)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2081968380]
+script = ExtResource("4_0u8pi")
 
 [node name="PlayerHP" type="ProgressBar" parent="UI" unique_id=10685143]
-offset_left = 875.0
-offset_top = 11.0
-offset_right = 1128.0
-offset_bottom = 38.0
+offset_left = 15.0
+offset_top = 236.0
+offset_right = 292.0
+offset_bottom = 270.0
 
 [node name="BossHP" type="ProgressBar" parent="UI" unique_id=370419159]
-offset_left = 874.0
-offset_top = 130.0
-offset_right = 1129.0
-offset_bottom = 157.0
+offset_left = 846.0
+offset_top = 232.0
+offset_right = 1120.0
+offset_bottom = 268.0
+
+[node name="WinPanel" type="ColorRect" parent="UI" unique_id=45355560]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -13.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.1488971e-05, 3.829657e-06, 3.829657e-06, 0.2784314)
+
+[node name="Center" type="CenterContainer" parent="UI/WinPanel" unique_id=2138248383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/WinPanel/Center" unique_id=1968366372]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="UI/WinPanel/Center/VBox" unique_id=772504654]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="UI/WinPanel/Center/VBox" unique_id=879841217]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Next Level"
+
+[node name="RestartButton" type="Button" parent="UI/WinPanel/Center/VBox" unique_id=366356458]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="UI" unique_id=1551406584]
+offset_left = 547.0
+offset_top = 9.0
+offset_right = 676.0
+offset_bottom = 40.0
+focus_mode = 0
+text = "Menu"
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=269123085]
 stream = ExtResource("4_jsldp")

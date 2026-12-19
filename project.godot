@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="WARRIORS ENCLAVE"
-run/main_scene="uid://b73wv0fnublo7"
+run/main_scene="uid://bu1t6sxcmkasd"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 

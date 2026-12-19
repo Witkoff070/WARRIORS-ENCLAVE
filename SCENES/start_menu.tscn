@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bu1t6sxcmkasd"]
+
+[ext_resource type="Script" uid="uid://bjhohtmnsjvkk" path="res://SCRIPTS/start_menu.gd" id="1_21ya2"]
+
+[node name="StartMenu" type="Control" unique_id=1522970673]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_21ya2")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=426253312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0035147713, 0, 0.2987281, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=958882907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=599139202]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=245819015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06658798, 0.7233511, 0.08973382, 1)
+theme_override_font_sizes/font_size = 64
+text = "WARRIOR'S ENCLAVE
+"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Center/VBox" unique_id=1603872445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "HOW TO PLAY 
+Press :
+Left / Right: move
+Up: jump
+Enter : attack
+
+LEVEL 1 BOSS: Master Tywin
+
+!SPECIAL MOVES WILL UNLOCK AT HIGHER LEVELS!"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="Center/VBox" unique_id=1898379723]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "START LEVEL 1
+"
